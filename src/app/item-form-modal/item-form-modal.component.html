@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ mode === 'create' ? 'Nuevo ítem' : 'Editar ítem' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="btn-close" (click)="close(false)">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="form">
+    <ion-item class="field">
+    <ion-label position="stacked">Nombre</ion-label>
+    <ion-input [(ngModel)]="name" placeholder="Ej: Agua embotellada"></ion-input>
+  </ion-item>
+  <br>
+
+  <ion-item class="field">
+    <ion-label position="stacked">Cantidad</ion-label>
+    <ion-input type="number" [(ngModel)]="quantity"></ion-input>
+  </ion-item>
+  <br>
+
+  <ion-item class="field">
+    <ion-label position="stacked">Categoría</ion-label>
+    <ion-select [(ngModel)]="category_id" placeholder="Selecciona categoría">
+      <ion-select-option *ngFor="let c of (categories$ | async)" [value]="c.id">
+        {{ c.name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+  </div>
+
+  <ion-button expand="block" class="btn-save ion-margin-top" (click)="save()">
+    Guardar
+  </ion-button>
+
+</ion-content>

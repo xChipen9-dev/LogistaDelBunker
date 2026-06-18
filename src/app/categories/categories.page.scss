@@ -1,0 +1,127 @@
+ion-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+ion-note {
+  display: block;
+  text-align: center;
+  margin: 24px 0 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+
+ion-header ion-toolbar {
+  --background: linear-gradient(
+    180deg,
+    rgba(124, 58, 237, 0.08),
+    rgba(236, 72, 153, 0.05)
+  );
+  border-bottom: 1px solid rgba(124, 58, 237, 0.14);
+}
+
+ion-title {
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--brand-ink);
+}
+.add-category {
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+ion-list {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+ion-item {
+  --background: #ffffff;
+  border-radius: 14px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+ion-item:hover {
+  background: rgba(124, 58, 237, 0.04);
+}
+
+ion-item ion-button[color="danger"] {
+  --color: #ef4444;
+  opacity: 0.6;
+}
+
+ion-item ion-button[color="danger"]:hover {
+  opacity: 1;
+}
+ion-item ion-icon {
+  color: var(--brand-1);
+  opacity: 0.7;
+}
+
+ion-back-button {
+  --color: var(--brand-1);
+  --background: rgba(124, 58, 237, 0.12);
+  border-radius: 12px;
+}
+
+ion-content {
+  --background: #eed6ff;
+}
+
+.cta-add {
+  --background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+  --color: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 14px;
+  --padding-end: 16px;
+
+  font-weight: 900;
+  letter-spacing: 0.2px;
+
+  box-shadow:
+    0 14px 28px rgba(124, 58, 237, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.cta-add:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.cta-add:active {
+  transform: translateY(0px);
+  filter: brightness(0.98);
+}
+
+.cta-add ion-icon {
+  font-size: 18px;
+}
+
+.cta-add.button-disabled {
+  opacity: 0.45;
+  filter: grayscale(0.2);
+  box-shadow: none;
+}
+
+.add-category {
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 16px;
+  padding: 12px;
+}
+

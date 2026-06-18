@@ -1,0 +1,88 @@
+<ion-header>
+  <div class="top-accent"></div>
+
+  <ion-toolbar>
+    <div class="brand">
+      <div class="brand-mark">
+        <ion-icon name="cube-outline"></ion-icon>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">ChipBunkEntory</div>
+        <div class="brand-subtitle">Inventario del búnker</div>
+      </div>
+    </div>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goCategories()">
+        <ion-icon name="pricetags-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button (click)="openCreate()">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-searchbar [(ngModel)]="search" (ionInput)="onSearch()" placeholder="Buscar por ítem o categoría...">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-list>
+    <ng-container *ngIf="items$ | async as items">
+      <ion-item-sliding *ngFor="let it of items">
+
+        <ion-item-options side="start">
+          <ion-item-option color="primary" (click)="openEdit(it)">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+        <ion-item>
+          <ion-label>
+            <div class="row">
+              <strong>{{ it.name }}</strong>
+
+              <ion-badge *ngIf="isLow(it.quantity)" class="low">
+                <ion-icon name="warning-outline"></ion-icon>
+                Bajo stock
+              </ion-badge>
+
+
+            </div>
+
+            <p class="meta">
+              <span class="pill">{{ it.category_name }}</span>
+            </p>
+
+          </ion-label>
+
+          <ion-buttons slot="end">
+            <ion-button class="stepper-btn" fill="clear" (click)="dec(it.id)">
+              <ion-icon name="remove"></ion-icon>
+            </ion-button>
+
+            <ion-chip class="qty-chip">
+              <ion-label>{{ it.quantity }}</ion-label>
+            </ion-chip>
+
+            <ion-button class="stepper-btn plus" fill="clear" (click)="inc(it.id)">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+
+          </ion-buttons>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="remove(it.id)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+      </ion-item-sliding>
+    </ng-container>
+  </ion-list>
+</ion-content>
